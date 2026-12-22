@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="搜尋網路商店商品價格，快速比較不同商家的報價。" />
+  <title>好價比｜智慧商品價格比較</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-icon">價</span><span>好價比<span class="brand-dot">.</span></span></a>
+    <span class="top-note"><span class="status-dot"></span> 台灣商品搜尋</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">SMART SHOPPING · SHOP SMARTER</div>
+      <h1>買之前，先比個價。</h1>
+      <p class="hero-copy">搜尋網路商店商品資訊，整理價格與賣家，讓每一次購物都更有把握。</p>
+      <form id="searchForm" class="search-box">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="queryInput" type="search" maxlength="100" placeholder="試試搜尋：無線藍牙耳機、咖啡機、iPhone..." autocomplete="off" required />
+        <button id="searchButton" type="submit">搜尋商品 <span>→</span></button>
+      </form>
+      <div class="suggestions"><span>熱門搜尋</span><button type="button" data-query="無線藍牙耳機">無線耳機</button><button type="button" data-query="行動電源">行動電源</button><button type="button" data-query="咖啡機">咖啡機</button><button type="button" data-query="筆記型電腦">筆記型電腦</button></div>
+    </section>
+
+    <section id="message" class="message hidden" role="status"></section>
+    <section id="loading" class="loading hidden"><div class="spinner"></div><strong>正在幫你搜尋好價格...</strong><span>正在整理網路商店的商品資訊</span></section>
+
+    <section id="resultsSection" class="results-section hidden">
+      <div class="section-heading"><div><div class="eyebrow">PRICE OVERVIEW</div><h2>搜尋結果</h2><p id="resultCaption" class="muted"></p></div><button id="downloadButton" class="secondary-button" type="button">↓ 匯出 CSV</button></div>
+      <div class="stats-grid">
+        <article class="stat-card best-stat"><span class="stat-label">目前最低價</span><strong id="minPrice">—</strong><small id="bestStore">最低價格商店</small></article>
+        <article class="stat-card"><span class="stat-label">目前最高價</span><strong id="maxPrice">—</strong><small>搜尋結果中的最高報價</small></article>
+        <article class="stat-card"><span class="stat-label">平均價格</span><strong id="avgPrice">—</strong><small>所有有效報價的平均</small></article>
+        <article class="stat-card"><span class="stat-label">最高與最低價差</span><strong id="priceGap">—</strong><small>不同商店的價格差距</small></article>
+      </div>
+      <div class="table-card">
+        <div class="table-heading"><div><h3>商品價格比較</h3><p>依價格由低至高排列</p></div><span id="resultCount" class="count-pill">0 筆商品</span></div>
+        <div class="table-wrap"><table><thead><tr><th>商品</th><th>商店</th><th>價格</th><th>評分</th><th>商品連結</th></tr></thead><tbody id="productsBody"></tbody></table></div>
+      </div>
+      <p class="disclaimer">價格為搜尋服務回傳的參考資訊，可能因規格、運費、折扣、庫存及更新時間而不同；下單前請以商店頁面為準。</p>
+    </section>
+
+    <section id="emptyState" class="empty-state"><div class="empty-icon">⌕</div><h2>想找什麼好商品？</h2><p>輸入商品名稱，就能開始比較搜尋結果中的商店報價。</p></section>
+  </main>
+  <footer>好價比 · 智慧商品價格比較系統 <span>讓每一筆消費更精明</span></footer>
+  <script src="/app.js"></script>
+</body>
+</html>
